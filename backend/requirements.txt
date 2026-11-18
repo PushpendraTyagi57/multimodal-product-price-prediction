@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+numpy
+scikit-learn==1.6.1
+joblib
+lightgbm
+pillow
+torch
+torchvision
+sentence-transformers
