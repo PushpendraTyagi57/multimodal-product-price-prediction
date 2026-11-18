@@ -1,0 +1,24 @@
+{
+    "model_version": "v3",
+    "feature_order": [
+        "tfidf_svd",
+        "minilm",
+        "efficientnet_b0"
+    ],
+    "feature_dimensions": {
+        "tfidf_svd": 256,
+        "minilm": 384,
+        "efficientnet_b0": 1280
+    },
+    "total_features": 1920,
+    "minilm_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "minilm_max_seq_length": 128,
+    "minilm_normalize_embeddings": true,
+    "efficientnet_model": "EfficientNet-B0",
+    "efficientnet_input_size": [
+        224,
+        224
+    ],
+    "target_transform": "log1p",
+    "prediction_transform": "expm1"
+}
