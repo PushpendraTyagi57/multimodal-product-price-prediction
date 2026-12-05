@@ -474,7 +474,7 @@ function App() {
                       Currency: USD / INR (approx.)
                     </p>
 
-                    {selectedDemo && (
+                    {(selectedDemo || result.comparison_price !== undefined) && (
                       <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left">
                         <h4 className="mb-4 text-sm font-bold text-slate-800">
                           Prediction Accuracy Comparison
@@ -485,10 +485,14 @@ function App() {
                             <span className="text-slate-500">Original dataset price</span>
                             <div className="text-right">
                               <p className="font-semibold text-slate-800">
-                                ${Number(selectedDemo.actual_price).toFixed(2)}
+                                ${Number((selectedDemo
+                                  ? Number(selectedDemo.actual_price)
+                                  : Number(result.comparison_price))).toFixed(2)}
                               </p>
                               <p className="mt-1 text-xs text-slate-500">
-                                ₹{(Number(selectedDemo.actual_price) * USD_TO_INR).toFixed(2)} INR
+                                ₹{(Number((selectedDemo
+                                  ? Number(selectedDemo.actual_price)
+                                  : Number(result.comparison_price))) * USD_TO_INR).toFixed(2)} INR
                               </p>
                             </div>
                           </div>
@@ -512,7 +516,9 @@ function App() {
                                 <p className="font-bold text-slate-800">
                                   ${Math.abs(
                                     Number(result.predicted_price) -
-                                    Number(selectedDemo.actual_price)
+                                    Number((selectedDemo
+                                      ? Number(selectedDemo.actual_price)
+                                      : Number(result.comparison_price)))
                                   ).toFixed(2)}
                                 </p>
 
@@ -520,7 +526,9 @@ function App() {
                                   ₹{(
                                     Math.abs(
                                       Number(result.predicted_price) -
-                                      Number(selectedDemo.actual_price)
+                                      Number((selectedDemo
+                                        ? Number(selectedDemo.actual_price)
+                                        : Number(result.comparison_price)))
                                     ) * USD_TO_INR
                                   ).toFixed(2)} INR
                                 </p>
@@ -533,8 +541,12 @@ function App() {
                                 {(
                                   Math.abs(
                                     Number(result.predicted_price) -
-                                    Number(selectedDemo.actual_price)
-                                  ) / Number(selectedDemo.actual_price) * 100
+                                    Number((selectedDemo
+                                      ? Number(selectedDemo.actual_price)
+                                      : Number(result.comparison_price)))
+                                  ) / Number((selectedDemo
+                                    ? Number(selectedDemo.actual_price)
+                                    : Number(result.comparison_price))) * 100
                                 ).toFixed(2)}%
                               </span>
                             </div>
